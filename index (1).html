@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventario · Versión 2</title>
+<style>
+:root{--navy:#17324d;--blue:#185abc;--blue-light:#eaf2ff;--teal:#087e75;--green:#167044;--red:#a52828;--amber:#8a5700;--bg:#f3f6fa;--card:#fff;--text:#172536;--muted:#536477;--line:#d7e0e9;--shadow:0 3px 14px rgba(25,45,75,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:14px 18px;font-weight:750;min-height:50px;transition:background .15s,transform .15s}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #77aaff;outline-offset:3px}.app{max-width:1280px;margin:auto;padding:24px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;background:#fff;padding:18px 20px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:14px}.logo{width:54px;height:54px;border-radius:16px;background:var(--navy);color:white;display:grid;place-items:center;font-size:27px;flex-shrink:0}.brand h1{font-size:clamp(24px,3vw,32px);margin:0;letter-spacing:-.5px}.brand p{margin:2px 0 0;color:var(--muted);font-size:15px}.privacy{font-size:13px;color:#29445e;background:#eef4fa;border:1px solid var(--line);padding:8px 12px;border-radius:10px}#cloudStatus{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:#dcfce7;color:#166534;border-radius:10px;padding:8px 11px;margin-top:7px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;padding:7px;background:#e8eef5;border-radius:14px}.tab{background:transparent;color:#33485d;border:1px solid transparent;min-height:48px;padding:12px 16px}.tab.active{background:#fff;color:var(--blue);border-color:#c7d7ff;box-shadow:0 2px 7px #17324d12}.panel{display:none}.panel.active{display:block}.welcome{display:flex;gap:16px;align-items:center;background:#eaf2ff;border:1px solid #c9dcff;padding:19px 21px;border-radius:17px;margin-bottom:20px}.welcome-icon{font-size:32px}.welcome h2{margin:0 0 3px;font-size:20px}.welcome p{margin:0;color:#344b63;font-size:15px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}.stat .label{font-size:14px;color:var(--muted);font-weight:700}.stat .value{font-size:32px;font-weight:850;letter-spacing:-.8px;margin:4px 0}.stat .hint{font-size:13px;color:var(--muted)}.stat.blue .value{color:var(--blue)}.stat.green .value{color:var(--green)}.stat.orange .value{color:var(--amber)}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.85fr);gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow);margin-bottom:18px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.card h2{font-size:20px;margin:0}.card .sub{font-size:14px;color:var(--muted);margin:4px 0 0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:15px;font-weight:800;color:#293e53}.field input,.field select,.field textarea,.search{width:100%;padding:13px 14px;border:1.5px solid #bdcad8;border-radius:11px;background:#fff;color:var(--text);min-height:51px}.field textarea{resize:vertical;min-height:90px}.help{font-size:13px;color:var(--muted)}.btn-primary{background:var(--blue);color:white}.btn-primary:hover{background:#104b9f}.btn-soft{background:#edf2f7;color:#263b50;border:1px solid #d5dfe9}.btn-soft:hover{background:#e2eaf3}.btn-danger{background:#fee2e2;color:#991b1b}.btn-teal{background:#ccfbf1;color:#115e59}.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn-row button{flex:0 0 auto}.message{display:none;padding:14px 16px;border-radius:12px;margin:0 0 15px;font-size:15px;font-weight:650}.message.show{display:block}.message.ok{background:#dcfce7;color:#166534}.message.error{background:#fee2e2;color:#991b1b}.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick{display:flex;flex-direction:column;text-align:left;gap:7px;background:#f8fafc;border:1.5px solid var(--line);padding:17px;border-radius:15px;color:var(--text);min-height:125px}.quick:hover{border-color:#86b5f8;background:#f0f6ff;transform:translateY(-1px)}.quick .emoji{font-size:27px}.quick strong{font-size:16px}.quick span:last-child{font-size:13px;color:var(--muted);font-weight:500}.table-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:13px}.search{flex:1;min-width:220px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;min-width:720px;background:#fff}th,td{text-align:left;padding:14px 13px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}th{background:#f0f4f8;color:#34495e;font-size:13px;position:sticky;top:0}tbody tr:last-child td{border-bottom:0}.stock-pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:9px;font-size:12px;font-weight:850;white-space:nowrap}.stock-ok{background:#dcfce7;color:#166534}.stock-low{background:#fff1c2;color:#805000}.stock-zero{background:#fee2e2;color:#991b1b}.empty{text-align:center;padding:32px 20px;color:var(--muted);background:#f8fafc;border:1px dashed #cbd5e1;border-radius:13px;font-size:15px}.mini-btn{padding:9px 12px;border-radius:9px;font-size:13px;background:#e8efff;color:#173f86;min-height:42px}.notice{background:#fff7ed;border:1px solid #fed7aa;color:#85400d;padding:15px 17px;border-radius:13px;font-size:14px;margin-bottom:18px}.steps{counter-reset:step;display:grid;gap:12px}.step{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}.step-num{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--blue-light);color:var(--blue);font-weight:900}.step h3{font-size:16px;margin:1px 0 5px}.step p{font-size:14px;color:#405469;margin:0}.tag{display:inline-block;padding:3px 8px;border-radius:6px;background:#edf2f7;font-size:13px;font-weight:800}.footer{color:var(--muted);font-size:13px;text-align:center;padding:15px}.hidden{display:none!important}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}}@media(max-width:600px){body{font-size:16px}.app{padding:12px}.topbar{align-items:flex-start;flex-direction:column;padding:15px}.privacy{align-self:flex-start}.stats{gap:9px}.stat{padding:13px}.stat .value{font-size:26px}.stat .label{font-size:13px}.card{padding:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px}.tab{padding:10px 7px;font-size:14px;min-height:48px}.quick-actions{grid-template-columns:1fr 1fr}.quick{padding:13px;min-height:125px}.btn-row button{flex:1 1 100%}.card-head{align-items:flex-start;flex-direction:column}.welcome{align-items:flex-start;padding:15px}.welcome-icon{font-size:27px}}
+[hidden]{display:none!important}.login-box{max-width:440px;margin:8vh auto;padding:28px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.login-box input{width:100%;margin:6px 0 16px;padding:12px;border:1px solid var(--line);border-radius:10px}.login-box button{width:100%;background:var(--blue);color:white}.login-box label{display:block}.login-box h1{margin:0}.login-box p{color:var(--muted)}
+</style>
+</head>
+<body>
+<section id="loginBox" class="login-box"><h1>Inventario</h1><p>Acceso autorizado</p><form id="loginForm"><label>Correo electrónico<input id="loginEmail" type="email" autocomplete="username" required></label><label>Contraseña<input id="loginPassword" type="password" autocomplete="current-password" required></label><button id="loginButton" type="submit">Iniciar sesión</button><p id="loginMessage" role="status"></p></form></section>
+<div class="app" id="protectedApp" hidden>
+  <header class="topbar">
+    <div class="brand"><div class="logo">＋</div><div><h1>Inventario</h1><p>Control sencillo de materiales, entradas, salidas y pedidos</p></div></div>
+    <div><div class="privacy">💾 Modo online · Inventario compartido</div><div id="cloudStatus">● Conectando…</div><button class="btn-primary" style="margin-top:10px;width:100%" onclick="exportWorkbook()">📊 Descargar Excel (.xls)</button></div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab active" data-tab="inicio">🏠 Inicio</button>
+    <button class="tab" data-tab="movimiento">📥📤 Entradas y salidas</button>
+    <button class="tab" data-tab="compras">🛒 Pedidos</button>
+    <button class="tab" data-tab="materiales">📦 Inventario</button>
+    <button class="tab" data-tab="guia">❓ Ayuda</button>
+  </nav>
+
+  <section id="inicio" class="panel active">
+    <div class="welcome"><div class="welcome-icon">👋</div><div><h2>¿Qué necesitas hacer hoy?</h2><p>Elige una de las acciones grandes. Si tienes dudas, entra en <b>Ayuda</b>. Recuerda: registra cada entrada cuando el material llega y cada salida cuando se entrega o utiliza.</p></div></div>
+    <div class="stats">
+      <div class="stat blue"><div class="label">Materiales registrados</div><div class="value" id="statItems">0</div><div class="hint">Tipos de material distintos</div></div>
+      <div class="stat green"><div class="label">Unidades en existencia</div><div class="value" id="statUnits">0</div><div class="hint">Suma de las cantidades actuales</div></div>
+      <div class="stat orange"><div class="label">Por debajo del mínimo</div><div class="value" id="statLow">0</div><div class="hint">Revisar y considerar pedir</div></div>
+      <div class="stat"><div class="label">Pedidos pendientes</div><div class="value" id="statOrders">0</div><div class="hint">Compras aún no recibidas por completo</div></div>
+    </div>
+    <div class="layout">
+      <div class="card">
+        <div class="card-head"><div><h2>Materiales por revisar</h2><p class="sub">Estos materiales tienen pocas existencias o se agotaron.</p></div><button class="btn-soft" onclick="switchTab('materiales')">Ver inventario</button></div>
+        <div id="lowStockList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Acciones principales</h2><p class="sub">Pulsa una opción para comenzar. No necesitas abrir varias secciones.</p></div></div>
+        <div class="quick-actions">
+          <button class="quick" onclick="quickMove('Entrada')"><span class="emoji">📥</span><strong>Registrar una entrada</strong><span>Material que llegó</span></button>
+          <button class="quick" onclick="quickMove('Salida')"><span class="emoji">📤</span><strong>Registrar una salida</strong><span>Material utilizado</span></button>
+          <button class="quick" onclick="switchTab('compras')"><span class="emoji">🛒</span><strong>Registrar pedido</strong><span>Proveedor y fecha</span></button>
+          <button class="quick" onclick="switchTab('materiales')"><span class="emoji">➕</span><strong>Nuevo material</strong><span>Agregar al catálogo</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="card"><div class="card-head"><div><h2>Últimos registros</h2><p class="sub">Entradas y salidas más recientes.</p></div><button class="btn-soft" onclick="switchTab('movimiento')">Registrar movimiento</button></div><div id="recentMoves"></div></div>
+  </section>
+
+  <section id="movimiento" class="panel">
+    <div class="layout">
+      <div class="card">
+        <div class="card-head"><div><h2>Registrar una entrada o una salida</h2><p class="sub">Sigue los pasos. Los campos con * son obligatorios. Al guardar, la existencia se actualizará.</p></div></div>
+        <div id="moveMessage" class="message" role="status"></div>
+        <form id="moveForm">
+          <div class="form-grid">
+            <div class="field"><label for="moveType">Tipo de movimiento *</label><select id="moveType" required><option value="Entrada">📥 Entrada (llegó material)</option><option value="Salida">📤 Salida (se utilizó material)</option></select></div>
+            <div class="field"><label for="moveDate">Fecha *</label><input id="moveDate" type="date" required></div>
+            <div class="field full"><label for="moveItem">Material *</label><select id="moveItem" required><option value="">Primero agrega un material en Inventario</option></select><span class="help">Si no aparece en la lista, ve a “Materiales” y agrégalo.</span></div>
+            <div class="field"><label for="moveQty">Cantidad *</label><input id="moveQty" type="number" min="1" step="1" placeholder="Ej. 10" required></div>
+            <div class="field"><label for="moveUnit">Unidad</label><input id="moveUnit" type="text" readonly placeholder="Se completa automáticamente"></div>
+            <div class="field"><label for="movePerson">Persona que registra *</label><input id="movePerson" type="text" placeholder="Nombre de quien registra" required></div>
+            <div class="field"><label for="moveRef">Folio / referencia</label><input id="moveRef" type="text" placeholder="Factura, vale o nota"></div>
+            <div class="field full"><label for="moveNotes">Observaciones</label><textarea id="moveNotes" placeholder="Ej. recibido completo, uso en quirófano..."></textarea></div>
+          </div>
+          <div class="btn-row"><button class="btn-primary" type="submit">GUARDAR MOVIMIENTO</button><button class="btn-soft" type="reset">Borrar formulario</button></div>
+        </form>
+      </div>
+      <div class="card"><h2>Antes de guardar, revisa</h2><p class="sub">Verifica estos tres puntos para evitar errores:</p><div class="steps" style="margin-top:14px"><div class="step"><div class="step-num">1</div><div><h3>Elige el movimiento correcto</h3><p><b>Entrada</b> aumenta la existencia. <b>Salida</b> la reduce.</p></div></div><div class="step"><div class="step-num">2</div><div><h3>Cuenta las unidades</h3><p>Usa siempre la misma unidad para cada material: piezas, cajas, paquetes, litros, etc.</p></div></div><div class="step"><div class="step-num">3</div><div><h3>Escribe tu nombre</h3><p>Así se puede saber quién registró el movimiento si hay una diferencia.</p></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="compras" class="panel">
+    <div class="layout">
+      <div class="card">
+        <div class="card-head"><div><h2>Registrar un pedido a proveedor</h2><p class="sub">Anota qué material se pidió, a quién y quién hizo el pedido.</p></div></div>
+        <div id="orderMessage" class="message" role="status"></div>
+        <form id="orderForm">
+          <div class="form-grid">
+            <div class="field"><label for="orderDate">Fecha del pedido *</label><input id="orderDate" type="date" required></div>
+            <div class="field"><label for="orderSupplier">Proveedor / ¿A quién se pidió? *</label><input id="orderSupplier" type="text" placeholder="Nombre de empresa o persona" required></div>
+            <div class="field full"><label for="orderItem">Material pedido *</label><select id="orderItem" required><option value="">Selecciona material</option></select></div>
+            <div class="field"><label for="orderQty">Cantidad solicitada *</label><input id="orderQty" type="number" min="1" step="1" placeholder="Ej. 50" required></div>
+            <div class="field"><label for="orderUnitPrice">Costo unitario (opcional)</label><input id="orderUnitPrice" type="number" min="0" step="0.01" placeholder="Ej. 12.50"></div>
+            <div class="field"><label for="orderExpected">Fecha estimada de entrega</label><input id="orderExpected" type="date"></div>
+            <div class="field"><label for="orderStatus">Estado del pedido *</label><select id="orderStatus"><option>Pendiente</option><option>Recibido parcialmente</option><option>Recibido completo</option><option>Cancelado</option></select></div>
+            <div class="field"><label for="orderBy">Persona que hizo el pedido *</label><input id="orderBy" type="text" placeholder="Nombre de quien pidió" required></div>
+            <div class="field"><label for="orderRef">Folio / número de orden</label><input id="orderRef" type="text" placeholder="Número de pedido"></div>
+            <div class="field full"><label for="orderNotes">Notas</label><textarea id="orderNotes" placeholder="Ej. precio acordado, entrega parcial, contacto..."></textarea></div>
+          </div>
+          <div class="btn-row"><button class="btn-primary" type="submit">GUARDAR PEDIDO</button><button class="btn-soft" type="reset">Borrar formulario</button></div>
+        </form>
+      </div>
+      <div class="card"><div class="card-head"><div><h2>Pedidos registrados</h2><p class="sub">Consulta el estado y actualiza cada pedido cuando llegue.</p></div></div><div id="ordersList"></div></div>
+    </div>
+  </section>
+
+  <section id="materiales" class="panel">
+    <div class="layout">
+      <div class="card">
+        <div class="card-head"><div><h2>Agregar un material nuevo</h2><p class="sub">Hazlo una sola vez por cada tipo de material. Después podrás registrar sus entradas y salidas.</p></div></div>
+        <div id="itemMessage" class="message" role="status"></div>
+        <form id="itemForm">
+          <div class="form-grid">
+            <div class="field full"><label for="itemName">Nombre del material *</label><input id="itemName" type="text" placeholder="Ej. Guantes de nitrilo talla M" required></div>
+            <div class="field"><label for="itemCode">Código interno (opcional)</label><input id="itemCode" type="text" placeholder="Ej. ENF-001"></div>
+            <div class="field"><label for="itemCategory">Categoría</label><select id="itemCategory"><option>Material médico</option><option>Medicamento</option><option>Limpieza</option><option>Oficina</option><option>Quirófano</option><option>Otro</option></select></div>
+            <div class="field"><label for="itemUnit">Unidad de control *</label><select id="itemUnit" required><option value="pieza">Pieza</option><option value="caja">Caja</option><option value="paquete">Paquete</option><option value="frasco">Frasco</option><option value="bolsa">Bolsa</option><option value="litro">Litro</option><option value="par">Par</option><option value="rollo">Rollo</option><option value="unidad">Unidad</option></select></div>
+            <div class="field"><label for="itemMin">Existencia mínima *</label><input id="itemMin" type="number" min="0" step="1" value="5" required><span class="help">Al llegar a este número, aparecerá como “Revisar”.</span></div>
+            <div class="field full"><label for="itemLocation">Lugar donde se guarda (opcional)</label><input id="itemLocation" type="text" placeholder="Ej. Almacén, enfermería, quirófano"></div>
+          </div>
+          <div class="btn-row"><button class="btn-primary" type="submit">AGREGAR MATERIAL</button></div>
+        </form>
+      </div>
+      <div class="card"><div class="card-head"><div><h2>Inventario actual</h2><p class="sub">Usa la búsqueda para encontrar un material.</p></div></div><div class="table-tools"><input id="itemSearch" class="search" type="search" placeholder="🔎 Buscar por nombre o código..." aria-label="Buscar materiales"></div><div id="itemsTable"></div><div class="btn-row"><button class="btn-soft" onclick="downloadBackup()">⬇️ Descargar copia de seguridad</button><button class="btn-soft" onclick="document.getElementById('restoreFile').click()">⬆️ Restaurar copia</button><input id="restoreFile" type="file" accept=".json,application/json" class="hidden"></div><p class="help">Usa el botón “Descargar Excel” de la parte superior para obtener un solo archivo con hojas separadas de resumen, inventario, movimientos y pedidos. La copia JSON permite respaldar y restaurar los datos.</p></div>
+    </div>
+    <div class="card"><div class="card-head"><div><h2>Historial de movimientos</h2><p class="sub">Consulta entradas y salidas anteriores.</p></div></div><div class="table-tools"><input id="moveSearch" class="search" type="search" placeholder="🔎 Buscar material, persona o folio..." aria-label="Buscar movimientos"></div><div id="movesTable"></div></div>
+  </section>
+
+  <section id="guia" class="panel">
+    <div class="card"><div class="card-head"><div><h2>Guía rápida: cómo usar el control</h2><p class="sub">Sigue los pasos en orden la primera vez. Después, el uso diario es muy sencillo.</p></div></div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><h3>Registra todos los materiales</h3><p>Abre <span class="tag">Inventario</span>. Escribe el nombre, selecciona la unidad (por ejemplo, caja o pieza) y define la existencia mínima. Pulsa <b>AGREGAR MATERIAL</b>. Haz esto una sola vez por cada tipo de producto.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><h3>Registra lo que pides al proveedor</h3><p>Abre <span class="tag">Pedidos</span>. Anota la fecha del pedido, a quién se lo compraste, material, cantidad y quién hizo el pedido. Déjalo como <b>Pendiente</b> hasta que llegue.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><h3>Cuando llegue el material, registra la entrada</h3><p>Abre <span class="tag">Registrar movimiento</span>, selecciona <b>Entrada</b>, material y cantidad que realmente llegó. Añade tu nombre y el folio de factura o remisión si existe. Guardar la entrada aumenta las existencias.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div><h3>Cuando se use o entregue material, registra la salida</h3><p>Selecciona <b>Salida</b> y anota la cantidad que salió del almacén, la persona que registra y una observación si ayuda (por ejemplo, “entrega a enfermería”). Guardar la salida disminuye las existencias. No registres como salida lo que aún está guardado.</p></div></div>
+        <div class="step"><div class="step-num">5</div><div><h3>Revisa el resumen y los mínimos</h3><p>En <span class="tag">Resumen</span>, los materiales por debajo de su existencia mínima aparecen como <b>Revisar</b>. Esto ayuda a planear pedidos antes de quedarse sin material.</p></div></div>
+        <div class="step"><div class="step-num">6</div><div><h3>Actualiza el pedido cuando llegue</h3><p>En <span class="tag">Pedidos</span>, cambia el estado según lo que llegó. Al cambiar el estado a <b>Recibido parcialmente</b> o <b>Recibido completo</b>, el sistema te preguntará cuántas unidades llegaron en esa entrega y registrará esa cantidad como entrada. En entregas posteriores solo registra lo que llegó ahora. El sistema acumula las recepciones y evita volver a sumar las cantidades anteriores.</p></div></div>
+        <div class="step"><div class="step-num">7</div><div><h3>Haz una copia de seguridad</h3><p>En <span class="tag">Inventario</span>, descarga periódicamente una copia JSON. También puedes descargar un solo archivo Excel con hojas separadas de resumen, inventario, movimientos y pedidos. Guarda el archivo en una carpeta institucional autorizada.</p></div></div>
+      </div>
+    </div>
+    <div class="notice"><strong>Buenas prácticas:</strong> asigna una sola unidad de control por material; registra movimientos el mismo día; nunca borres movimientos para corregir un error sin dejar registro; y realiza conteos físicos periódicos. Para medicamentos, productos estériles o material con lote/caducidad, conviene añadir controles específicos antes de usar este archivo en operación clínica.</div>
+  </section>
+  <div class="footer">Inventario_2_V01 · Versión online · Supabase · Herramienta administrativa básica. No almacenes datos de pacientes ni la utilices como sustituto de controles clínicos o institucionales.</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const KEY='Inventario_2_V01_local';
+let data={items:[],moves:[],orders:[]};
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('es-MX',{maximumFractionDigits:2});
+const URL_DB='https://nbrxbtrcptrwgrysusve.supabase.co';
+const API_KEY='sb_publishable_wb_QUwMG61AUvwKQZrGLQA_4d4zbN_o';
+const authClient=window.supabase?.createClient(URL_DB,API_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+let accessToken=null;
+const endpoint=URL_DB+'/rest/v1/inventario';
+let version=null, busy=false, ready=false, reading=false, confirmed=structuredClone(data);
+function status(text,ok=false){$('cloudStatus').textContent='● '+text;$('cloudStatus').style.background=ok?'#dcfce7':'#fef3c7';$('cloudStatus').style.color=ok?'#166534':'#92400e';}
+function valid(d){return d&&['items','moves','orders'].every(k=>Array.isArray(d[k]));}
+function lock(){document.querySelectorAll('#itemForm button,#moveForm button,#orderForm button,#ordersList button,#restoreFile').forEach(e=>e.disabled=!ready||busy);}
+async function request(query,options={}){const r=await fetch(endpoint+query,{...options,headers:{apikey:API_KEY,Authorization:'Bearer '+accessToken,'Content-Type':'application/json',...(options.headers||{})},cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
+function refresh(){const m=$('moveItem').value,o=$('orderItem').value;renderAll();$('moveItem').value=m;$('orderItem').value=o;$('moveUnit').value=data.items.find(i=>i.id===m)?.unit||'';lock();}
+async function load(){if(!accessToken||busy||reading)return;reading=true;try{const rows=await request('?id=eq.1&select=datos,version');if(busy)return;const row=rows[0];if(!row||!valid(row.datos))throw Error('Datos no disponibles');if(version!==row.version||!ready){data=structuredClone(row.datos);confirmed=structuredClone(data);version=row.version;ready=true;refresh();}status('Conectado a Supabase',true);}catch(e){if(!busy){ready=false;status('Sin conexión · reintentando');lock();}}finally{reading=false;}}
+async function save(){if(!ready||busy){data=structuredClone(confirmed);refresh();return false;}busy=true;lock();status('Guardando en la nube…');const candidate=structuredClone(data);try{const rows=await request('?id=eq.1&version=eq.'+version,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({datos:candidate,version:version+1,actualizado:new Date().toISOString()})});if(rows.length!==1)throw Error('conflicto');version=rows[0].version;confirmed=structuredClone(candidate);data=candidate;refresh();status('Guardado en la nube',true);return true;}catch(e){data=structuredClone(confirmed);ready=false;refresh();status('Guardado no confirmado');alert(e.message==='conflicto'?'Otra persona modificó el inventario. Se actualizarán los datos; revisa y vuelve a registrar tu operación.':'No se pudo confirmar el guardado. Revisa el historial antes de repetir la operación.');return false;}finally{busy=false;lock();if(!ready)load();}}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function msg(id,text,type='ok'){const el=$(id);el.textContent=text;el.className='message show '+type;setTimeout(()=>el.classList.remove('show'),5000)}
+function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===name));if(name==='materiales')renderItems();if(name==='compras')renderOrders();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function quickMove(type){$('moveType').value=type;switchTab('movimiento')}
+function stock(item){return data.moves.reduce((sum,m)=>m.itemId===item.id?sum+(m.type==='Entrada'?Number(m.qty):-Number(m.qty)):sum,0)}
+function renderSelects(){const opts=data.items.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}${i.code?' · '+esc(i.code):''}</option>`).join('');$('moveItem').innerHTML='<option value="">Selecciona material</option>'+opts;$('orderItem').innerHTML='<option value="">Selecciona material</option>'+opts}
+function renderStats(){$('statItems').textContent=data.items.length;$('statUnits').textContent=fmt(data.items.reduce((s,i)=>s+stock(i),0));$('statLow').textContent=data.items.filter(i=>stock(i)<=Number(i.min)).length;$('statOrders').textContent=data.orders.filter(o=>['Pendiente','Recibido parcialmente'].includes(o.status)).length;
+const low=data.items.filter(i=>stock(i)<=Number(i.min)).sort((a,b)=>stock(a)-stock(b));$('lowStockList').innerHTML=low.length?`<div class="table-wrap"><table><thead><tr><th>Material</th><th>Existencia</th><th>Mínimo</th><th>Estado</th></tr></thead><tbody>${low.map(i=>`<tr><td><b>${esc(i.name)}</b><br><span class="help">${esc(i.location||i.category)}</span></td><td>${fmt(stock(i))} ${esc(i.unit)}</td><td>${fmt(i.min)}</td><td><span class="stock-pill ${stock(i)<=0?'stock-zero':'stock-low'}">${stock(i)<=0?'Agotado':'Revisar'}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">✅ Todos los materiales están por encima del mínimo definido.</div>'}
+function renderItems(){const q=($('itemSearch').value||'').toLowerCase();const arr=data.items.filter(i=>(i.name+' '+i.code+' '+i.category).toLowerCase().includes(q));$('itemsTable').innerHTML=arr.length?`<div class="table-wrap"><table><thead><tr><th>Material</th><th>Código</th><th>Existencia</th><th>Mínimo</th><th>Ubicación</th><th>Estado</th></tr></thead><tbody>${arr.map(i=>{let s=stock(i),cl=s<=0?'stock-zero':s<=Number(i.min)?'stock-low':'stock-ok',label=s<=0?'Agotado':s<=Number(i.min)?'Revisar':'Correcto';return `<tr><td><b>${esc(i.name)}</b><br><span class="help">${esc(i.category)}</span></td><td>${esc(i.code||'—')}</td><td><b>${fmt(s)}</b> ${esc(i.unit)}</td><td>${fmt(i.min)}</td><td>${esc(i.location||'—')}</td><td><span class="stock-pill ${cl}">${label}</span></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No hay materiales que mostrar. Agrega un material usando el formulario.</div>'}
+function renderMoves(){const q=($('moveSearch')?.value||'').toLowerCase();const arr=[...data.moves].reverse().filter(m=>(m.itemName+' '+m.person+' '+m.ref+' '+m.notes+' '+m.type).toLowerCase().includes(q));const html=arr.length?`<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Material</th><th>Cantidad</th><th>Registró</th><th>Folio / nota</th></tr></thead><tbody>${arr.map(m=>`<tr><td>${esc(m.date)}</td><td><span class="stock-pill ${m.type==='Entrada'?'stock-ok':'stock-low'}">${m.type==='Entrada'?'📥 Entrada':'📤 Salida'}</span></td><td>${esc(m.itemName)}</td><td>${fmt(m.qty)} ${esc(m.unit)}</td><td>${esc(m.person)}</td><td>${esc(m.ref||m.notes||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Todavía no hay movimientos registrados.</div>';if($('movesTable'))$('movesTable').innerHTML=html;$('recentMoves').innerHTML=arr.length?`<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Material</th><th>Cantidad</th><th>Registró</th></tr></thead><tbody>${arr.slice(0,5).map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.type)}</td><td>${esc(m.itemName)}</td><td>${fmt(m.qty)} ${esc(m.unit)}</td><td>${esc(m.person)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aquí aparecerán los movimientos recientes.</div>'}
+function renderOrders(){const el=$('ordersList');if(!data.orders.length){el.innerHTML='<div class="empty">Aún no hay pedidos. Registra el primero con el formulario.</div>';return}el.innerHTML=[...data.orders].reverse().map(o=>`<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><b>${esc(o.itemName)} · ${fmt(o.qty)} ${esc(o.unit)}</b><span class="stock-pill ${o.status==='Recibido completo'?'stock-ok':o.status==='Cancelado'?'stock-zero':'stock-low'}">${esc(o.status)}</span></div><div class="help" style="margin:5px 0">Pedido: ${esc(o.date)} · Proveedor: <b>${esc(o.supplier)}</b> · Solicitó: ${esc(o.by)}</div><div class="help">Entrega estimada: ${esc(o.expected||'No indicada')} · Folio: ${esc(o.ref||'—')}${o.unitPrice!==''?' · Costo unitario: '+fmt(o.unitPrice):''}</div>${o.notes?`<div class="help" style="margin-top:4px">${esc(o.notes)}</div>`:''}<div class="btn-row"><select aria-label="Cambiar estado de pedido" id="status-${esc(o.id)}" style="padding:8px;border:1px solid var(--line);border-radius:9px"><option ${o.status==='Pendiente'?'selected':''}>Pendiente</option><option ${o.status==='Recibido parcialmente'?'selected':''}>Recibido parcialmente</option><option ${o.status==='Recibido completo'?'selected':''}>Recibido completo</option><option ${o.status==='Cancelado'?'selected':''}>Cancelado</option></select><button class="mini-btn" data-order-id="${esc(o.id)}">Actualizar estado</button></div></div>`).join('')}
+function renderAll(){renderSelects();renderStats();renderItems();renderMoves();renderOrders();const selected=$('moveItem').value; if(selected){const i=data.items.find(x=>x.id===selected);$('moveUnit').value=i?i.unit:''}}
+$('itemForm').addEventListener('submit',async e=>{e.preventDefault();if(!ready||busy)return;const name=$('itemName').value.trim();if(data.items.some(i=>i.name.toLowerCase()===name.toLowerCase())){msg('itemMessage','Ya existe un material con ese nombre. Busca el registro antes de duplicarlo.','error');return}data.items.push({id:id(),name,code:$('itemCode').value.trim(),category:$('itemCategory').value,unit:$('itemUnit').value,min:Number($('itemMin').value),location:$('itemLocation').value.trim(),created:today()});if(!await save())return;e.target.reset();$('itemMin').value=5;msg('itemMessage','Material agregado. Ahora puedes registrar su entrada inicial en “Registrar movimiento”.')});
+$('moveItem').addEventListener('change',()=>{const i=data.items.find(x=>x.id===$('moveItem').value);$('moveUnit').value=i?i.unit:''});
+$('moveForm').addEventListener('submit',async e=>{e.preventDefault();if(!ready||busy)return;const item=data.items.find(i=>i.id===$('moveItem').value),qty=Number($('moveQty').value),type=$('moveType').value;if(!item){msg('moveMessage','Selecciona un material.','error');return}if(!Number.isInteger(qty)||qty<1){msg('moveMessage','La cantidad debe ser un número entero mayor que cero.','error');return}if(type==='Salida'&&qty>stock(item)){msg('moveMessage',`No hay suficiente existencia. Disponible: ${fmt(stock(item))} ${item.unit}.`,'error');return}data.moves.push({id:id(),date:$('moveDate').value,type,itemId:item.id,itemName:item.name,qty,unit:item.unit,person:$('movePerson').value.trim(),ref:$('moveRef').value.trim(),notes:$('moveNotes').value.trim()});if(!await save())return;e.target.reset();$('moveDate').value=today();$('moveUnit').value='';msg('moveMessage','Movimiento guardado correctamente. La existencia se actualizó.')});
+$('orderForm').addEventListener('submit',async e=>{e.preventDefault();if(!ready||busy)return;const item=data.items.find(i=>i.id===$('orderItem').value);if(!item){msg('orderMessage','Primero agrega y selecciona un material.','error');return}data.orders.push({id:id(),date:$('orderDate').value,supplier:$('orderSupplier').value.trim(),itemId:item.id,itemName:item.name,qty:Number($('orderQty').value),unit:item.unit,unitPrice:$('orderUnitPrice').value,expected:$('orderExpected').value,status:$('orderStatus').value,by:$('orderBy').value.trim(),ref:$('orderRef').value.trim(),notes:$('orderNotes').value.trim()});if(!await save())return;e.target.reset();$('orderDate').value=today();msg('orderMessage','Pedido guardado. Recuerda registrar la entrada por separado cuando llegue el material.')});
+async function updateOrder(oid){
+ if(!ready||busy)return;
+  const o=data.orders.find(x=>x.id===oid);
+  if(!o)return;
+  const select=$('status-'+oid);
+  const nextStatus=select.value;
+  const previousStatus=o.status;
+  if(nextStatus===previousStatus)return;
+  if(nextStatus==='Cancelado' && !confirm('¿Seguro que deseas cancelar este pedido?')){select.value=previousStatus;return;}
+  if(nextStatus==='Pendiente' || nextStatus==='Cancelado'){
+    o.status=nextStatus;await save();return;
+  }
+  const ordered=Number(o.qty)||0;
+  const received=Number(o.receivedQty)||0;
+  const remaining=Math.max(0,ordered-received);
+  if(remaining<=0){o.status='Recibido completo';await save();return;}
+  const promptText=nextStatus==='Recibido completo'
+    ? `Este pedido tiene ${fmt(remaining)} ${o.unit} pendientes de recibir. Escribe la cantidad que llegó AHORA. Para marcarlo completo debes registrar exactamente ${fmt(remaining)}. No incluyas mercancía que ya registraste en una entrega anterior.`
+    : `¿Cuántas unidades llegaron en esta entrega? Faltan ${fmt(remaining)} ${o.unit}. Escribe solo la cantidad que llegó ahora. No incluyas entregas anteriores.`;
+  const raw=prompt(promptText,String(remaining));
+  if(raw===null){select.value=previousStatus;return;}
+  const receivedNow=Number(raw);
+  if(!Number.isFinite(receivedNow)||receivedNow<=0||receivedNow>remaining){alert(`Ingresa una cantidad mayor que cero y no mayor a ${fmt(remaining)}.`);select.value=previousStatus;return;}
+  if(nextStatus==='Recibido completo' && receivedNow!==remaining){alert(`Para marcar el pedido como completo debes registrar exactamente las ${fmt(remaining)} ${o.unit} pendientes. Si llegó menos, selecciona “Recibido parcialmente”.`);select.value=previousStatus;return;}
+  const item=data.items.find(i=>i.id===o.itemId);
+  if(!item){alert('No se encontró el material de este pedido. No se registró la recepción.');select.value=previousStatus;return;}
+  const receiptMove={id:id(),date:today(),type:'Entrada',itemId:item.id,itemName:item.name,qty:receivedNow,unit:item.unit,person:o.by||'Recepción de pedido',ref:o.ref?('Pedido '+o.ref):('Pedido a '+o.supplier),notes:`Recepción de pedido (${o.id}). Cantidad recibida en esta entrega: ${fmt(receivedNow)} ${item.unit}.`};
+  data.moves.push(receiptMove);
+  o.receivedQty=received+receivedNow;
+  o.receiptMoveIds=[...(o.receiptMoveIds||[]),receiptMove.id];
+  o.receivedAt=today();
+  o.status=o.receivedQty>=ordered?'Recibido completo':'Recibido parcialmente';
+  if(!await save())return;
+  alert(`Recepción registrada: ${fmt(receivedNow)} ${item.unit}. Acumulado recibido: ${fmt(o.receivedQty)} de ${fmt(ordered)} ${item.unit}.`);
+}
+$('ordersList').addEventListener('click',e=>{const b=e.target.closest('[data-order-id]');if(b)updateOrder(b.dataset.orderId);});
+$('itemSearch').addEventListener('input',renderItems);$('moveSearch').addEventListener('input',renderMoves);
+function xmlEscape(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function excelCell(value){if(value===null||value===undefined||value==='')return '<Cell><Data ss:Type="String"></Data></Cell>';const numeric=typeof value==='number'&&Number.isFinite(value);return `<Cell><Data ss:Type="${numeric?'Number':'String'}">${xmlEscape(value)}</Data></Cell>`}
+function excelSheet(name,rows){return `<Worksheet ss:Name="${xmlEscape(name)}"><Table>${rows.map(row=>`<Row>${row.map(excelCell).join('')}</Row>`).join('')}</Table></Worksheet>`}
+function exportWorkbook(){
+ const low=data.items.filter(i=>stock(i)<=Number(i.min||0)).length;
+ const pending=data.orders.filter(o=>!['Recibido completo','Cancelado'].includes(o.status)).length;
+ const summary=[['RESUMEN DEL INVENTARIO'],['Fecha de descarga',today()],['Materiales registrados',data.items.length],['Unidades en existencia',data.items.reduce((sum,i)=>sum+stock(i),0)],['Materiales por debajo del mínimo',low],['Pedidos pendientes o parciales',pending],['Total de movimientos registrados',data.moves.length],['Total de pedidos registrados',data.orders.length],[],['Nota','Las hojas Inventario, Movimientos y Pedidos contienen el detalle de los registros.']];
+ const inventory=[['Material','Código','Categoría','Unidad','Existencia actual','Existencia mínima','Estado','Ubicación','Fecha de registro'],...data.items.map(i=>[i.name,i.code,i.category,i.unit,stock(i),Number(i.min||0),stock(i)<=Number(i.min||0)?'Revisar':'Suficiente',i.location,i.created||''])];
+ const movements=[['Fecha','Tipo','Material','Cantidad','Unidad','Persona que registró','Folio / referencia','Observaciones','ID de movimiento'],...data.moves.map(m=>[m.date,m.type,m.itemName,m.qty,m.unit,m.person,m.ref,m.notes,m.id])];
+ const orders=[['Fecha del pedido','Proveedor','Material','Cantidad solicitada','Unidad','Costo unitario','Fecha estimada','Estado actual','Persona que solicitó','Folio / número de orden','Notas','Cantidad recibida acumulada','Cantidad pendiente','Fecha de última recepción','IDs de movimientos de entrada','ID del pedido'],...data.orders.map(o=>[o.date,o.supplier,o.itemName,o.qty,o.unit,o.unitPrice,o.expected,o.status,o.by,o.ref,o.notes,Number(o.receivedQty||0),Math.max(0,Number(o.qty||0)-Number(o.receivedQty||0)),o.receivedAt||'',(o.receiptMoveIds||[]).join(' | '),o.id])];
+ const workbook=`<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">${excelSheet('Resumen',summary)}${excelSheet('Inventario',inventory)}${excelSheet('Movimientos',movements)}${excelSheet('Pedidos',orders)}</Workbook>`;
+ const blob=new Blob(['\ufeff',workbook],{type:'application/vnd.ms-excel;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`reporte_inventario_${today()}.xls`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='copia-inventario-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+$('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!ready||busy)return;try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.items)||!Array.isArray(parsed.moves)||!Array.isArray(parsed.orders))throw new Error('Formato incorrecto');if(confirm('Esto reemplazará TODO el inventario compartido para todas las personas. ¿Continuar?')){if(!ready||busy)return;data=parsed;if(!await save())return;alert('Copia restaurada correctamente.')} }catch(err){alert('No se pudo restaurar. Selecciona una copia JSON creada por esta herramienta.')}e.target.value=''});
+$('moveDate').value=today();$('orderDate').value=today();
+renderAll();lock();
+const logoutButton=document.createElement('button');logoutButton.textContent='Cerrar sesión';logoutButton.type='button';logoutButton.style.margin='8px';$('cloudStatus').after(logoutButton);
+function applySession(session){accessToken=session?.access_token||null;$('protectedApp').hidden=!accessToken;$('loginBox').hidden=!!accessToken;if(!accessToken){ready=false;version=null;data={items:[],moves:[],orders:[]};confirmed=structuredClone(data);refresh();}else{status('Conectando…');load();}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!authClient)return;$('loginButton').disabled=true;$('loginMessage').textContent='Verificando…';try{const {data:result,error}=await authClient.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;$('loginPassword').value='';$('loginMessage').textContent='';applySession(result.session);}catch(e){$('loginMessage').textContent='No se pudo iniciar sesión. Revisa tus datos y conexión.';}finally{$('loginButton').disabled=false;}});
+logoutButton.addEventListener('click',async()=>{if(busy||reading){alert('Espera a que termine la operación.');return;}const {error}=await authClient.auth.signOut({scope:'local'});if(error){alert('No se pudo cerrar sesión. Intenta nuevamente.');return;}applySession(null);});
+if(authClient){authClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>applySession(session),0);});authClient.auth.getSession().then(({data})=>applySession(data.session)).catch(()=>{$('loginMessage').textContent='No se pudo verificar la sesión.';});}else{$('loginMessage').textContent='No se pudo cargar el servicio de acceso. Recarga la página.';}
+setInterval(load,5000);
+</script>
+</body>
+</html>
